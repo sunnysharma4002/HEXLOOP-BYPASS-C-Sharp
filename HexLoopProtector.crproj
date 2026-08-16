@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project baseDir="bin\Release" outputDir="bin\Protected">
+  <module path="HEX LOOP VIP.exe">
+    <rule pattern="true" inherit="false">
+      <!-- Rename obfuscation -->
+      <protection id="rename">
+        <argument name="renBindata" value="true" />
+        <argument name="renPublic" value="true" />
+        <argument name="renPacker" value="true" />
+        <argument name="renAsm" value="true" />
+        <argument name="flatten" value="true" />
+      </protection>
+      <!-- Control flow obfuscation -->
+      <protection id="ctrl flow">
+        <argument name="intensity" value="3" />
+        <argument name="predicate" value="normal" />
+      </protection>
+      <!-- Constant encryption (encrypts strings in IL) -->
+      <protection id="constants">
+        <argument name="elements" value="strings" />
+        <argument name="mode" value="dynamic" />
+        <argument name="decoderCount" value="5" />
+      </protection>
+      <!-- Anti-debug -->
+      <protection id="anti debug">
+        <argument name="antiDbgKiDebug" value="true" />
+        <argument name="antiDbgNtGlobalFlag" value="true" />
+        <argument name="antiDbgHeapFlags" value="true" />
+      </protection>
+      <!-- Anti-tamper -->
+      <protection id="anti tamper" />
+      <!-- Anti-dump -->
+      <protection id="anti dump" />
+      <!-- Resource encryption -->
+      <protection id="resources">
+        <argument name="mode" value="dynamic" />
+      </protection>
+    </rule>
+  </module>
+</project>
