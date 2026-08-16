@@ -1,22 +1,93 @@
-# Gameloop-emulator-bypass
-Uses Memory.dll : https://github.com/erfg12/memory.dll/
+# HEXLOOP BYPASS
 
-## Aim : 
-> My only aim to upload this was to provide a easy way for newbies like me to get started as the entry barrier is very high . Also this source code should be used as a tool to understand how it works , not to copy paste some offsets from telegram channels or discords and make ur own bypass . A great way to start would be to use cheat engine along with this to see how it works and then use memory.dll to to create your own project . Current bypass source codes are either too complicated or are straight up viruses . So newcomers can use this to learn . 
+Advanced emulator bypass tool for PUBG Mobile written in C#.
 
-## Features : 
-1. ### Patch(long library_header_address, long offset, string bytes)
-  **library_header_address** : It is the address of the Library inside aow_exe.exe . For now currently only 2 headers are defined , anogs and ue4 (for libanogs.so and libUE4.so of BGMI 3.4 32bit respectively) . This header is essentially the the first 52 bytes of the library . U can open the library inside a Hex editor like HxD and copy the first 52 bytes , that is ur header . Then we use AobScan function provided by Memory.dll to find the address of the library inside aow_exe.exe . <br>
-   **offset** : The offset inside the library . U can use a dissassembler like Ida , Ghidra to find offsets of functions . <br>
-   **bytes** : The bytes that will be written in that offset . Writebytes function of Memory.dll is used to write the bytes . 
+## Features
 
-2. It already has function defination to find aow_exe.exe as it changes everytime the game is launched (Can be changed to adapt for other emulators)
-3. This can be used with AndroidEmulatorEx.exe engine of Gameloop or other emulators as long as they are not protected by anticheat and we can write to its memory.
+- **Multi-Version Support**: Global, BGMI, Vietnam, Korea, Taiwan
+- **Anti-Cheat Bypass**: Bypasses emulator detection via ADB library injection
+- **HWID Spoofer**: Automatic HWID push for BGMI
+- **Memory Patching**: AoB scan and patch running processes
+- **Log Cleaner**: Removes traces from emulator and device
+- **ID Logout**: Clears saved login data
+- **Graphics Config**: 1080P + higher graphics registry patch
+- **Safe Exit**: Kills all emulator processes and services
+- **Discord RPC**: Rich presence integration
+- **Auto-Update**: Checks for updates on startup
+- **Anti-Debug/Anti-Dump**: Protection against reverse engineering
 
-## Usage : 
-1. Launch your Game in AndroidEmulatorEx.exe of Gameloop . 
-2. On game startup or actually anytime as long as the game is running , run the compiled exe and click bypass . 
+## Supported Games
 
-# HOPE THIS HELPS AND U CAN HAVE A GREAT TIME LEARNING 
+| Version | Package Name |
+|---------|-------------|
+| GLOBAL | `com.tencent.ig` |
+| BGMI | `com.pubg.imobile` |
+| VIETNAM | `com.vng.pubgmobile` |
+| KOREA | `com.pubg.krmobile` |
+| TAIWAN | `com.rekoo.pubgm` |
 
-NOTE : You do need Visual Studio to compile this.
+## Requirements
+
+- Windows 10/11
+- .NET Framework 4.7.2
+- Gameloop Emulator installed
+- Administrator privileges
+
+## Usage
+
+1. Select game version from dropdown
+2. Click **Start Emulator** to launch Gameloop
+3. Click **Start Game** to inject bypass and launch PUBG Mobile
+4. Use **Safe Exit** to cleanly close all processes
+
+### Additional Tools
+
+- **LIB Patch**: Memory scan and patch `aow_exe` process
+- **LOGOUT ID**: Clear saved account data
+- **LOG CLEANER**: Remove all traces and cache
+- **1080P Config**: Apply high-res registry settings
+- **Gameloop Patch**: Patch emulator executable (32-bit/64-bit)
+
+## Project Structure
+
+```
+HEXLOOP BYPASS C#/
+├── MainForm.cs          # Main UI and bypass logic
+├── AntiDebug.cs         # Anti-debugging and anti-dump protection
+├── KeyAuth.cs           # License authentication
+├── UpdateManager.cs     # Auto-update system
+├── Memory.cs            # Memory reading/writing utilities
+├── AoB.cs               # Array of Bytes scanner
+├── CryptoHelper.cs      # Encryption utilities
+├── Ed25519.cs           # Digital signature verification
+├── patchgameloop.cs     # Gameloop executable patcher
+├── Program.cs           # Entry point with Discord RPC
+├── Resources/
+│   ├── adb.exe          # Android Debug Bridge
+│   └── AdbWinApi.dll    # ADB Windows API
+└── README.md
+```
+
+## Technical Details
+
+### Bypass Method
+1. Downloads region-specific `.so` library from CDN
+2. Pushes to `%LOCALAPPDATA%\Microsoft\Windows\Caches\cmdd.conf`
+3. Uses ADB to push file to `/data/data/<package>/lib/libAkAudioVisiual.so`
+4. Game loads modified library on startup, bypassing anti-cheat
+5. Cleanup removes injected files after game launch
+
+### Protection Features
+- `IsDebuggerPresent()` check
+- `CheckRemoteDebuggerPresent()` check
+- `NtQueryInformationProcess` kernel debugger detection
+- Debug tool process monitoring (IDA, x64dbg, WinDbg, etc.)
+- PE header integrity check (anti-dump)
+
+## Disclaimer
+
+This tool is for educational purposes only. Use at your own risk. The authors are not responsible for any bans or consequences.
+
+## License
+
+Private - All Rights Reserved
